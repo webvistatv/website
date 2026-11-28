@@ -146,9 +146,10 @@ h1 { margin: 0; font-size: clamp(1.42rem, 2.5vw, 1.8rem); line-height: 1.18; let
   border-bottom: 1px solid #ddd0c2;
   background: #f4eadd;
 }
-.free-media .site-link { padding-block: 9px; }
+.free-media .site-link { align-content: start; row-gap: 4px; padding-block: 9px; }
 .site-kinds { grid-column: 1 / -1; color: var(--accent-dark); font-size: .78rem; font-weight: 650; }
-.free-media .site-description { white-space: normal; }
+.free-media .site-description { white-space: normal; overflow-wrap: anywhere; }
+.free-media .show-all { color: var(--muted); }
 .media-credit { margin: 0 13px 10px; color: var(--muted); font-size: .75rem; }
 .media-credit a { display: inline-flex; min-height: 44px; align-items: center; text-decoration: underline; }
 #empty { padding: clamp(18px, 4vw, 40px); border: 1px solid var(--line); border-radius: 5px; background: var(--card); }
@@ -2281,14 +2282,8 @@ function startDirectory(load, {marketPreference='market', onMarketChange=updateE
   const accessNote = localizedText(site.accessNote, ui);
   if (shortcutDomain) card.append(element('span', shortcutDomain, 'shortcut-domain'));
   else {
-   if (site.category === mediaCategory) {
-    const kinds = (site.kinds ?? []).map(kind => t('kind.' + kind)).filter(Boolean);
-    const access = t('access.' + (site.globalPlayback?.access ?? site.mediaAccessByMarket?.[$('market').value]));
-    if (access) kinds.push(access);
-    if (kinds.length) card.append(element('span', kinds.join(' · '), 'site-kinds'));
-   }
    if (description) card.append(element('span', description, 'site-description'));
-   if (accessNote) card.append(element('span', accessNote, 'site-kinds'));
+   if (site.category !== mediaCategory && accessNote) card.append(element('span', accessNote, 'site-kinds'));
   }
   card.addEventListener('click', event => {
    if (event.button === 0 && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) rememberCard(site.id);
