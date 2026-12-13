@@ -391,6 +391,15 @@ footer { margin-top: 24px; padding-top: 12px; border-top: 1px solid var(--line);
           <label><span id="content-label">Content language</span><select id="language"><option value="" id="all-languages">All languages</option></select></label>
         </div>
       </details>
+      <p id="vercount_container_page_pv" lang="en" style="display:none">Homepage views <span id="vercount_value_page_pv"></span></p>
+      <script>
+        if (location.origin === 'https://webvistatv.github.io' && location.pathname === '/website/') {
+          var counterScript = document.createElement('script');
+          counterScript.src = 'https://events.vercount.one/js';
+          counterScript.async = true;
+          document.head.appendChild(counterScript);
+        }
+      </script>
     </footer>
   </main>
 
